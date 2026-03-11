@@ -1,0 +1,249 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --zyntra-bg: #07070f;
+  --zyntra-surface: #0d0d1a;
+  --zyntra-border: #1a1a2e;
+  --zyntra-accent: #6d28d9;
+  --zyntra-accent-light: #8b5cf6;
+  --zyntra-glow: #7c3aed;
+  --zyntra-text: #e2e8f0;
+  --zyntra-muted: #64748b;
+  --zyntra-cyan: #06b6d4;
+  --zyntra-pink: #ec4899;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background-color: var(--zyntra-bg);
+  color: var(--zyntra-text);
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(109, 40, 217, 0.3); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(109, 40, 217, 0.6); }
+
+/* Selection */
+::selection { background: rgba(109, 40, 217, 0.4); color: white; }
+
+/* Glass morphism */
+.glass {
+  background: rgba(13, 13, 26, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(109, 40, 217, 0.15);
+}
+
+.glass-strong {
+  background: rgba(13, 13, 26, 0.9);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(109, 40, 217, 0.25);
+}
+
+/* Glow effects */
+.glow-sm { box-shadow: 0 0 12px rgba(109, 40, 217, 0.25); }
+.glow-md { box-shadow: 0 0 24px rgba(109, 40, 217, 0.35); }
+.glow-lg { box-shadow: 0 0 48px rgba(109, 40, 217, 0.45); }
+.glow-text { text-shadow: 0 0 20px rgba(139, 92, 246, 0.6); }
+.glow-cyan { box-shadow: 0 0 20px rgba(6, 182, 212, 0.3); }
+
+/* Grid background */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(109,40,217,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(109,40,217,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #a78bfa 0%, #06b6d4 50%, #ec4899 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-purple {
+  background: linear-gradient(135deg, #8b5cf6, #c084fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Animated gradient border */
+.gradient-border {
+  position: relative;
+  background: var(--zyntra-surface);
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(109,40,217,0.6), rgba(6,182,212,0.3), rgba(236,72,153,0.3));
+  z-index: -1;
+}
+
+/* Message bubbles */
+.message-user {
+  background: linear-gradient(135deg, rgba(109, 40, 217, 0.25), rgba(109, 40, 217, 0.12));
+  border: 1px solid rgba(109, 40, 217, 0.35);
+  border-radius: 18px 18px 4px 18px;
+}
+
+.message-ai {
+  background: rgba(13, 13, 26, 0.8);
+  border: 1px solid rgba(26, 26, 46, 0.8);
+  border-radius: 4px 18px 18px 18px;
+}
+
+/* Typing dots */
+.typing-dot {
+  animation: typingDot 1.4s ease-in-out infinite;
+  background: var(--zyntra-accent-light);
+  border-radius: 50%;
+}
+
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typingDot {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-8px); opacity: 1; }
+}
+
+/* Input focus ring */
+.zyntra-input:focus-within {
+  border-color: rgba(109, 40, 217, 0.6) !important;
+  box-shadow: 0 0 0 1px rgba(109, 40, 217, 0.3), 0 0 24px rgba(109, 40, 217, 0.15);
+}
+
+/* Markdown prose */
+.prose-zyntra {
+  color: var(--zyntra-text);
+  line-height: 1.7;
+  font-size: 0.9375rem;
+}
+
+.prose-zyntra h1, .prose-zyntra h2, .prose-zyntra h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  margin-top: 1.2em;
+  margin-bottom: 0.4em;
+  background: linear-gradient(135deg, #a78bfa, #e2e8f0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.prose-zyntra p { margin-bottom: 0.75em; }
+.prose-zyntra p:last-child { margin-bottom: 0; }
+
+.prose-zyntra code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: rgba(109, 40, 217, 0.15);
+  border: 1px solid rgba(109, 40, 217, 0.25);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  color: #c084fc;
+}
+
+.prose-zyntra pre {
+  background: rgba(7, 7, 15, 0.9) !important;
+  border: 1px solid rgba(109, 40, 217, 0.2);
+  border-radius: 10px;
+  padding: 1em;
+  overflow-x: auto;
+  margin: 0.75em 0;
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+
+.prose-zyntra pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+}
+
+.prose-zyntra ul, .prose-zyntra ol {
+  padding-left: 1.5em;
+  margin-bottom: 0.75em;
+}
+
+.prose-zyntra li { margin-bottom: 0.3em; }
+
+.prose-zyntra a {
+  color: #a78bfa;
+  text-decoration: underline;
+  text-decoration-color: rgba(167, 139, 250, 0.4);
+}
+
+.prose-zyntra blockquote {
+  border-left: 3px solid rgba(109, 40, 217, 0.5);
+  padding-left: 1em;
+  color: var(--zyntra-muted);
+  font-style: italic;
+}
+
+.prose-zyntra strong { color: #c084fc; font-weight: 600; }
+
+/* Mode button active */
+.mode-btn-active {
+  background: linear-gradient(135deg, rgba(109, 40, 217, 0.4), rgba(109, 40, 217, 0.2));
+  border-color: rgba(109, 40, 217, 0.6) !important;
+  color: #c084fc;
+}
+
+/* Scan line animation */
+.scan-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.scan-overlay::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(109, 40, 217, 0.4), transparent);
+  animation: scanLine 4s linear infinite;
+}
+
+@keyframes scanLine {
+  0% { top: -2px; }
+  100% { top: 102%; }
+}
+
+/* Noise texture overlay */
+.noise-overlay::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+}
