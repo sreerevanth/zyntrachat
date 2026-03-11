@@ -4,9 +4,7 @@
 > Automatic provider routing, streaming responses, image & video generation.
 
 ![ZyntraChat Preview](https://placehold.co/1200x630/07070f/8b5cf6?text=ZyntraChat+AI+Command+Center)
-
 ---
-
 ## ✨ Features
 
 - **Multi-Modal Chat** — Text, Image, and Video generation in one interface
